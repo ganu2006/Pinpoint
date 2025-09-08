@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pinpoint: AI Thumbnail Studio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+      @font-face {
+        font-family: 'Clash Display';
+        src: url('https://api.fontshare.com/v2/css?f[]=clash-display@700,600&display=swap') format('woff2');
+        font-weight: 600;
+        font-style: normal;
+      }
+
+      :root {
+        --bg-color: #101418;
+        --text-color: #EAEAEA;
+        --text-muted-color: #A0A0A0;
+        --accent-color: #00F0FF;
+        --container-bg: rgba(38, 46, 56, 0.5);
+        --border-color: rgba(62, 78, 96, 0.7);
+      }
+
+      body {
+        background-color: var(--bg-color);
+        color: var(--text-color);
+        font-family: 'Poppins', sans-serif;
+        background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 0);
+        background-size: 25px 25px;
+      }
+
+      h1, h2, h3, h4, h5, h6 {
+        font-family: 'Clash Display', sans-serif;
+        color: var(--text-color);
+      }
+
+      .clash-display {
+        font-family: 'Clash Display', sans-serif;
+      }
+      
+      .glow-button {
+        background-color: var(--accent-color);
+        color: #101418;
+        box-shadow: 0 0 15px 0px var(--accent-color);
+        transition: all 0.3s ease-in-out;
+      }
+      .glow-button:hover:not(:disabled) {
+        box-shadow: 0 0 25px 0px var(--accent-color), 0 0 40px 0px rgba(0, 240, 255, 0.7);
+        transform: scale(1.02);
+      }
+
+      .ui-container {
+        background: var(--container-bg);
+        border: 1px solid var(--border-color);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+      }
+
+      @keyframes fill-progress {
+        from {
+          width: 0%;
+        }
+        to {
+          width: 100%;
+        }
+      }
+      .progress-bar-fill {
+        animation: fill-progress 4s ease-out forwards;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.17.0",
+    "react/": "https://aistudiocdn.com/react@^19.1.1/",
+    "react": "https://aistudiocdn.com/react@^19.1.1",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.1.1/"
+  }
+}
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
